@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Roblox Server Setup</title>
+<style>
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a1e4d, #4b0082, #db2777);
+    background-size: 300% 300%;
+    animation: gradientShift 8s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+    color: #f0f0f5;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  /* Ondulation SVG mask to simulate waves on the background */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.05), transparent 70%),
+                radial-gradient(circle at 30% 70%, rgba(255,255,255,0.07), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: screen;
+  }
+
+  header {
+    width: 100%;
+    max-width: 1000px;
+    background: linear-gradient(180deg, #1e40af, #7c3aed);
+    padding: 28px 40px;
+    border-radius: 20px;
+    color: white;
+    font-size: 2.4rem;
+    font-weight: 900;
+    text-align: center;
+    text-shadow:
+      0 0 10px rgba(124,58,237,0.7),
+      0 0 20px rgba(30,64,175,0.7);
+    box-shadow:
+      0 6px 25px rgba(124,58,237,0.5),
+      0 8px 40px rgba(30,64,175,0.6);
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 10;
+  }
+
+  main {
+    background: #1e293b;
+    border-radius: 22px;
+    padding: 48px 50px;
+    max-width: 850px;
+    width: 100%;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    color: #7c3aed;
+    margin-bottom: 25px;
+    
+  }
+
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    line-height: 1.7;
+    color: #cbd5e1;
+  }
+
+  .service-box {
+    background: #4f46e5;
+    padding: 18px 30px;
+    border-radius: 14px;
+    margin: 20px auto;
+    cursor: pointer;
+    font-weight: 700;
+    color: white;
+    max-width: 380px;
+    box-shadow:
+      0 8px 30px rgba(79, 70, 229, 0.7);
+    transition: background 0.3s ease, transform 0.25s ease;
+  }
+
+  .service-box:hover {
+    background: #6d28d9;
+    transform: scale(1.05);
+  }
+
+  .contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .contact-buttons a {
+    background: #a78bfa;
+    padding: 14px 28px;
+    border-radius: 12px;
+    color: #1e293b;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(167,139,250,0.5);
+    transition: background 0.3s ease, transform 0.25s ease;
+  }
+
+  .contact-buttons a:hover {
+    background: #7c3aed;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 8px 24px rgba(124,58,237,0.7);
+  }
+
+  .info-text {
+  font-size: 1.3rem; /* plus gros */
+  margin-top: 30px;
+  color: #d8b4fe; /* violet clair */
+  background: rgba(124, 58, 237, 0.15); /* fond violet translucide */
+  border: 2px solid #7c3aed; /* contour violet */
+  border-radius: 14px;
+  padding: 20px 25px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 0 15px #a78bfa99; /* douce lueur */
+  font-weight: 700;
+  text-align: center;
+}
+
+</style>
+</head>
+<body>
+  <header>
+    Create Your Roblox Game's Discord Server!
+  </header>
+
+  <main>
+    <h1>Community Server Setup</h1>
+    <p>Choose a service below to get started:</p>
+
+    <div id="service1" class="service-box" onclick="showContacts(this)">
+      ✅ Basic Server Configuration – 200 Robux
+    </div>
+    <div id="service2" class="service-box" onclick="showContacts(this)">
+      🤖 Full Bot Programming – 300 Robux
+    </div>
+
+    <p class="info-text">
+      🎉 <strong>Promo:</strong> Instead of 500 Robux for both, get them together for only <strong>400 Robux</strong>!<br />
+      Other payment methods can be discussed if needed.
+    </p>
+  </main>
+
+  <script>
+    function showContacts(clickedBox) {
+      const contactDiv = document.createElement('div');
+      contactDiv.className = 'contact-buttons';
+      contactDiv.innerHTML = `
+        <a href="https://discord.com/users/griffedefeu" target="_blank" rel="noopener noreferrer">💬 Add on Discord</a>
+        <a href="https://instagram.com/discordserveurstudio" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+      `;
+      clickedBox.replaceWith(contactDiv);
+    }
+  </script>
+</body>
+</html>
